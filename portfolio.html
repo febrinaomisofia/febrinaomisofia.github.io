@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Febri Naomi Sofia Tampubolon — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#F6FAFF;
+      --card:#FFFFFF;
+      --muted:#6B7280;
+      --primary:#0B61D8;      /* fresh blue */
+      --accent:#66B2FF;       /* lighter accent */
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 24px rgba(11,97,216,0.08);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#FFFFFF 60%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding-bottom:40px;
+    }
+
+    /* Header / Hero */
+    header{
+      background:linear-gradient(135deg,var(--primary),#114bb3);
+      color:#fff;
+      padding:56px 20px;
+      text-align:center;
+      border-bottom-left-radius:32px;
+      border-bottom-right-radius:32px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+    .hero {
+      width:90%;
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      gap:28px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .profile {
+      flex:0 0 140px;
+      width:140px;
+      height:140px;
+      border-radius:50%;
+      overflow:hidden;
+      border:4px solid rgba(255,255,255,0.18);
+      box-shadow:0 8px 22px rgba(0,0,0,0.16);
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    }
+    .profile img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero-text {flex:1 1 420px; text-align:left; color:#fff}
+    .hero-text h1{margin:0;font-size:1.6rem;letter-spacing:0.2px}
+    .hero-text p{margin:8px 0 0;color:rgba(255,255,255,0.92);font-weight:500}
+    .cta-row{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn {
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:999px;
+      font-weight:600;
+      text-decoration:none;
+      transition:transform .15s ease, box-shadow .15s ease;
+      border:none; cursor:pointer;
+    }
+    .btn-primary{
+      background:var(--card);
+      color:var(--primary);
+      box-shadow: 0 6px 18px rgba(11,97,216,0.14);
+    }
+    .btn-outline{
+      background:transparent;
+      color:rgba(255,255,255,0.95);
+      border:1px solid rgba(255,255,255,0.12);
+    }
+    .btn:hover{transform:translateY(-3px)}
+
+    /* Container sections */
+    .container{
+      width:90%;
+      max-width:1100px;
+      margin:36px auto;
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* Left main */
+    main{
+      display:flex;
+      flex-direction:column;
+      gap:28px;
+    }
+
+    section.card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    h2.section-title{
+      margin:0 0 14px 0;
+      color:var(--primary);
+      font-size:1.1rem;
+      display:inline-block;
+      border-left:6px solid var(--accent);
+      padding-left:12px;
+    }
+
+    /* Experience timeline */
+    .timeline{display:flex;flex-direction:column;gap:14px}
+    .exp{
+      display:flex;gap:14px;align-items:flex-start;
+    }
+    .exp .dot{
+      width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:6px;flex:0 0 12px;
+    }
+    .exp .meta{flex:1}
+    .exp h4{margin:0;font-size:1rem;color:#0b3a86}
+    .exp small{color:var(--muted);display:block;margin-top:6px}
+
+    /* Projects grid */
+    .projects-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap:18px;
+    }
+    .project {
+      border-radius:12px;
+      overflow:hidden;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      box-shadow:0 6px 18px rgba(9,30,66,0.06);
+      transition:transform .23s ease, box-shadow .23s ease;
+      cursor:pointer;
+    }
+    .project:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(11,97,216,0.12)}
+    .project .thumb{height:150px; width:100%; object-fit:cover; display:block}
+    .project .body{padding:14px}
+    .project h3{margin:0 0 8px;color:var(--primary);font-size:1rem}
+    .project p{margin:0;color:var(--muted);font-size:.95rem}
+
+    /* Skills */
+    .skills-grid{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{background:linear-gradient(90deg,var(--light-blue),#E6F3FF);padding:8px 12px;border-radius:999px;color:var(--primary);font-weight:600;border:1px solid rgba(14,83,183,0.06)}
+
+    /* Right sidebar */
+    aside .contact-card{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+    .contact-card img{width:86px;height:86px;border-radius:12px;object-fit:cover}
+    .contact-card h3{margin:6px 0 0 0;color:var(--primary)}
+    .contact-card p{margin:0;color:var(--muted);}
+
+    /* Socials */
+    .socials{display:flex;gap:10px;margin-top:8px}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#B6DAFF);color:#042a5f;text-decoration:none;font-weight:700}
+
+    /* Modal */
+    .modal{
+      position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;
+      background:rgba(4,8,16,0.6);z-index:9999;padding:20px;
+    }
+    .modal.show{display:flex}
+    .modal-box{width:100%;max-width:820px;background:var(--card);border-radius:12px;padding:18px;box-shadow:0 20px 50px rgba(2,6,23,0.5);overflow:auto}
+    .modal-box img{width:100%;height:320px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+    .modal-close{position:absolute;right:28px;top:20px;background:transparent;border:none;color:#fff;font-size:26px;cursor:pointer}
+
+    /* Footer */
+    footer{margin-top:36px;text-align:center;color:var(--muted);padding:18px 0;font-size:0.95rem}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .container{grid-template-columns:1fr; padding:0 16px}
+      .hero-text{text-align:center}
+      header{padding:38px 14px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header>
+    <div class="hero" role="banner">
+      <div class="profile" aria-hidden="true">
+        <img src="profile.jpg" alt="Febri Naomi Sofia — Profile photo">
+      </div>
+
+      <div class="hero-text">
+        <h1>Febri Naomi Sofia Tampubolon</h1>
+        <p>Information Technology Graduate • Data & Machine Learning Enthusiast • Frontend Developer</p>
+
+        <div class="cta-row" aria-hidden="false">
+          <a class="btn btn-primary" href="CV_Febri Naomi Sofia Tampubolon.pdf" download>Download CV</a>
+          <a class="btn btn-outline" href="#projects">See Projects</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <div class="container">
+
+    <!-- LEFT: main content -->
+    <main>
+
+      <!-- ABOUT -->
+      <section class="card" aria-labelledby="about-title">
+        <h2 class="section-title" id="about-title">About Me</h2>
+        <p>
+         I am a recent Information Technology graduate from Universitas Sumatera Utara with a strong focus on data analysis and machine learning. My thesis project involved developing a chatbot for disease diagnosis using Long Short-Term Memory (LSTM) and Fuzzy String Matching algorithms, implemented with Python and TensorFlow. 
+         I have practical experience in data preprocessing, model training, and database management. During my internship at Telkom Indonesia, I contributed to data-driven initiatives that enhanced my analytical and technical skills. I am highly adaptable, responsible, and able to work effectively both independently and in a team.
+        </p>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="card" aria-labelledby="exp-title">
+        <h2 class="section-title" id="exp-title">Experience</h2>
+        <div class="timeline">
+          <div class="exp">
+            <div class="dot" aria-hidden="true"></div>
+            <div class="meta">
+              <h4>Intern — PT Telkom Indonesia Witel Sumut</h4>
+              <small>
+                <p>• Participated in the development and maintenance of IT systems. </p>
+                <p>• Designed and implemented frontend features for the company’s internal applications.</p> 
+                <p>• Collaborated with the team to perform application testing and quality assurance. </p>
+                <p>• Assisted in the development and management of the company website at PT Telkom 
+                Indonesia Witel Sumut. </p>
+                <p>• Supported data management activities, including handling customer data, performing data 
+                corrections, and maintaining accurate customer information. </p>
+              </small>
+            </div>
+          </div>
+
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="card" aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">Projects</h2>
+        <div class="projects-grid" id="projects">
+          <!-- 1 -->
+          <article class="project" role="button" tabindex="0" aria-pressed="false" onclick="openModal('m-chatbot')" onkeypress="if(event.key==='Enter') openModal('m-chatbot')">
+            <div class="body">
+              <h3>Thesis - Canine Skin Disease Diagnosis Chatbot</h3>
+              <p>Developed an intelligent chatbot capable of diagnosing dog skin diseases based on user input. The system integrates Natural Language Processing (NLP) with LSTM for text classification and Fuzzy String Matching for handling user query variations, achieving high diagnostic accuracy.</p>
+            </div>
+          </article>
+
+           <!-- 2 -->
+          <article class="project" role="button" tabindex="0" onclick="openModal('m-internal')" onkeypress="if(event.key==='Enter') openModal('m-internal')">
+            <div class="body">
+              <h3>Internal Web App — Telkom</h3>
+              <p>Contributed to frontend features and data handling for internal systems — testing, bug fixes, and UI improvements.</p>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="project" role="button" tabindex="0" onclick="openModal('m-dashboard')" onkeypress="if(event.key==='Enter') openModal('m-dashboard')">
+            <img class="thumb" src="sakra.jpg" alt="ML Dashboard screenshot">
+            <div class="body">
+              <h3>Sakra Barbershop</h3>
+              <p>Developed a barbershop management platform with Laravel API and React.js website to support 
+              UMKM in the service industry. Implemented CRUD features, conducted system testing with 
+              postman, and enabled haircut recommendations based on face shape to enhance customer 
+              experience.</p>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="project" role="button" tabindex="0" onclick="openModal('m-webapp')" onkeypress="if(event.key==='Enter') openModal('m-webapp')">
+            <img class="thumb" src="mbkm.jpg" alt="Academic web project screenshot">
+            <div class="body">
+              <h3>Database MBKM</h3>
+              <p>Developed a web-based system for the Information Technology major at Universitas Sumatera 
+              Utara to manage Merdeka Belajar Kampus Merdeka (MBKM) program data. Implemented 
+              features for student registration, study plan (KRS) management, and study result (KHS) 
+              management using PHP and MySQL.</p>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="project" role="button" tabindex="0" onclick="openModal('m-dataset')" onkeypress="if(event.key==='Enter') openModal('m-dataset')">
+            <img class="thumb" src="orari.jpg" alt="Dataset & NLP pipeline image">
+            <div class="body">
+              <h3>Orari Restaurant Ordering System</h3>
+              <p>Developed a web-based ordering system for menu and table reservations to improve restaurant 
+              efficiency. Designed and implemented CRUD functionalities for menu, accounts, and ordering 
+              management using PHP and MySQL.</p>
+            </div>
+          </article>
+          
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="card" aria-labelledby="skills-title">
+        <h2 class="section-title" id="skills-title">Skills</h2>
+        <div style="margin-bottom:12px">
+          <strong>Technical</strong>
+          <div class="skills-grid" style="margin-top:10px">
+            <span class="skill">Python</span>
+            <span class="skill">TensorFlow / Keras</span>
+            <span class="skill">LSTM</span>
+            <span class="skill">Fuzzy String Matching</span>
+            <span class="skill">React.js (basic)</span>
+            <span class="skill">SQL</span>
+            <span class="skill">Model Deployment (Heroku) </span>
+          </div>
+        </div>
+
+        <div>
+          <strong>Soft skills</strong>
+          <div class="skills-grid" style="margin-top:10px">
+            <span class="skill">Teamwork</span>
+            <span class="skill">Problem Solving</span>
+            <span class="skill">Adaptability</span>
+            <span class="skill">Time Management</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT: sidebar -->
+    <aside>
+      <div class="card contact-card" aria-labelledby="contact-title">
+        <div class="socials" role="navigation" aria-label="social links">
+          <a href="https://www.linkedin.com/in/febri-naomi-sofia-tampubolon" target="_blank" title="LinkedIn">in</a>
+          <a href="https://github.com/febrinaomisofia?tab=repositories" target="_blank" title="GitHub">GH</a>
+          <a href="mailto:naomisofiatampubolon@gmail.com" title="Email">✉️</a>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="card" aria-labelledby="contact-2">
+        <h2 class="section-title" id="contact-2">Contact</h2>
+        <p style="margin:0 0 8px 0">📧 <a href="mailto:naomisofiatampubolon@gmail.com">naomisofiatampubolon@gmail.com</a></p>
+        <p style="margin:0 0 8px 0">📱 +62 823 6746 3593</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <small>© 2025 Febri Naomi Sofia Tampubolon</small>
+  </footer>
+
+  <!-- MODALS (project details) -->
+  <div id="m-chatbot" class="modal" role="dialog" aria-hidden="true" aria-labelledby="m-chatbot-title">
+    <div class="modal-box" role="document">
+      <button class="modal-close" aria-label="close modal" onclick="closeModal('m-chatbot')">✕</button>
+      <img src="chatbot.jpg" alt="Chatbot large preview">
+      <h3 id="m-chatbot-title">Dog Skin Disease Diagnosis Chatbot</h3>
+      <p><strong>Overview:</strong> Deep learning chatbot using LSTM and fuzzy string matching for symptom-based dog skin disease diagnosis.</p>
+      <p><strong>Tech:</strong> Python, TensorFlow, Word2Vec, NLP preprocessing, dataset of 2000+ samples.</p>
+    </div>
+  </div>
+
+  <div id="m-dashboard" class="modal" role="dialog" aria-hidden="true" aria-labelledby="m-dashboard-title">
+    <div class="modal-box" role="document">
+      <button class="modal-close" aria-label="close modal" onclick="closeModal('m-dashboard')">✕</button>
+      <img src="ml-dashboard.jpg" alt="Dashboard large preview">
+      <h3 id="m-dashboard-title">ML Dashboard Visualization</h3>
+      <p><strong>Overview:</strong> Interactive dashboard for monitoring model metrics and visualizing dataset insights.</p>
+      <p><strong>Tech:</strong> Python, Plotly, Dash, Bootstrap (for layout examples).</p>
+    </div>
+  </div>
+
+  <div id="m-webapp" class="modal" role="dialog" aria-hidden="true" aria-labelledby="m-webapp-title">
+    <div class="modal-box" role="document">
+      <button class="modal-close" aria-label="close modal" onclick="closeModal('m-webapp')">✕</button>
+      <img src="webapp.jpg" alt="Web app large preview">
+      <h3 id="m-webapp-title">Academic Web App</h3>
+      <p><strong>Overview:</strong> Responsive frontend with accessible components and clean UI/UX. Worked on component structure and CSS organization.</p>
+      <p><strong>Tech:</strong> HTML, CSS, JavaScript.</p>
+    </div>
+  </div>
+
+  <div id="m-dataset" class="modal" role="dialog" aria-hidden="true" aria-labelledby="m-dataset-title">
+    <div class="modal-box" role="document">
+      <button class="modal-close" aria-label="close modal" onclick="closeModal('m-dataset')">✕</button>
+      <img src="dataset.jpg" alt="Dataset large preview">
+      <h3 id="m-dataset-title">Dataset & NLP Pipeline</h3>
+      <p><strong>Overview:</strong> Built dataset and preprocessing pipeline for training LSTM models. Included labeling, augmentation, and Word2Vec embedding.</p>
+      <p><strong>Tech:</strong> Python, Pandas, NLTK/spaCy (optional), Gensim (Word2Vec).</p>
+    </div>
+  </div>
+
+  <div id="m-internal" class="modal" role="dialog" aria-hidden="true" aria-labelledby="m-internal-title">
+    <div class="modal-box" role="document">
+      <button class="modal-close" aria-label="close modal" onclick="closeModal('m-internal')">✕</button>
+      <img src="internal-app.jpg" alt="Internal app large preview">
+      <h3 id="m-internal-title">Internal Web App — Telkom</h3>
+      <p><strong>Overview:</strong> Frontend enhancements and data handling for internal company tools, participated in QA and UX polishing.</p>
+      <p><strong>Tech:</strong> HTML, CSS, JavaScript, basic backend integration support.</p>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.classList.add('show');
+      el.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+      // focus for accessibility
+      const close = el.querySelector('.modal-close');
+      if(close) close.focus();
+    }
+    function closeModal(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.classList.remove('show');
+      el.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+    }
+    // close when clicking outside content
+    document.addEventListener('click', (e) => {
+      const modal = e.target.closest('.modal.show');
+      if(modal && !e.target.closest('.modal-box')) {
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden','true');
+        document.body.style.overflow='';
+      }
+    });
+    // keyboard: Esc to close
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') {
+        document.querySelectorAll('.modal.show').forEach(m => {
+          m.classList.remove('show'); m.setAttribute('aria-hidden','true');
+        });
+        document.body.style.overflow='';
+      }
+    });
+  </script>
+</body>
+</html>
